@@ -13,6 +13,8 @@ import sys
 import urllib.request
 from datetime import date, timedelta
 
+from theme import write_themed
+
 QUERY = """query($login: String!) {
   user(login: $login) {
     contributionsCollection {
@@ -113,6 +115,5 @@ if __name__ == "__main__":
         login, out_path = sys.argv[1], sys.argv[2]
         data = fetch(login, os.environ["GITHUB_TOKEN"], int(sys.argv[3]) if len(sys.argv) > 3 else 31)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-    with open(out_path, "w") as f:
-        f.write(render(data, login))
+    write_themed(out_path, render(data, login))
     print(f"wrote {out_path} ({len(data)} days)")

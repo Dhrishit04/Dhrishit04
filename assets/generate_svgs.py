@@ -1,7 +1,10 @@
 # Generates assets/terminal.svg, assets/divider.svg and assets/modelpassport.svg
 from html import escape
 import os
+import sys
 OUT = os.path.dirname(os.path.abspath(__file__)) + "/"
+sys.path.insert(0, os.path.join(OUT, "..", "scripts"))
+from theme import write_themed  # noqa: E402
 
 # ---------- terminal ----------
 lines = [
@@ -74,7 +77,7 @@ text{{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;fo
 <g clip-path="url(#win)"><rect class="scan" x="0" y="0" width="{W}" height="40" fill="url(#sc)"/></g>
 </svg>
 '''
-open(OUT + "terminal.svg", "w").write(svg)
+write_themed(OUT + "terminal.svg", svg)
 
 # ---------- divider ----------
 div = '''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="14" viewBox="0 0 900 14" role="img" aria-label="divider">
@@ -90,7 +93,7 @@ div = '''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="14" viewBox
 <circle cy="7" r="7" fill="url(#dot)"><animate attributeName="cx" values="-10;910" dur="3.5s" repeatCount="indefinite"/></circle>
 </svg>
 '''
-open(OUT + "divider.svg", "w").write(div)
+write_themed(OUT + "divider.svg", div)
 print("ok", H, t)
 
 # ---------- ModelPassport pipeline ----------
@@ -148,4 +151,4 @@ text{{font-family:"Segoe UI",Ubuntu,"Helvetica Neue",sans-serif}}
 <text x="30" y="{PH - 22}" fill="#8B949E" style="font-size:12px">Owned the <tspan fill="#7EE787" font-family="monospace">redev_engine</tspan> service, which produces a four-level parity certificate against legacy outputs.</text>
 </svg>
 """
-open(OUT + "modelpassport.svg", "w").write(mp)
+write_themed(OUT + "modelpassport.svg", mp)

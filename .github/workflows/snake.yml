@@ -50,6 +50,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Generate Pac-Man Contribution Graph
+        continue-on-error: true    # a broken card must not block the snake/3D publish
+        run: python3 scripts/pacman.py Dhrishit04 dist/pacman.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Push output to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
