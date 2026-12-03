@@ -4,7 +4,7 @@
 text{font-family:"Segoe UI",Ubuntu,"Helvetica Neue",sans-serif}
 .flow{stroke-dasharray:6 8;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}
 .sh{animation:sh 4s ease-in-out infinite}@keyframes sh{50%{stroke-opacity:.3}}
-</style>
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.in,.pt,.ar,.lit{opacity:1!important}.bar{transform:none!important}.ln,.ring{stroke-dashoffset:0!important}}</style>
 <defs><linearGradient id="mb" x1="0" x2="1"><stop offset="0" stop-color="#00D9FF"/><stop offset="1" stop-color="#A371F7"/></linearGradient></defs>
 <rect x="1" y="1" width="898" height="248" rx="12" fill="#0D1117"/>
 <rect class="sh" x="1" y="1" width="898" height="248" rx="12" fill="none" stroke="url(#mb)" stroke-width="2"/>

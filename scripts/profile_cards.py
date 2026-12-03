@@ -3,7 +3,7 @@
 Usage:  GITHUB_TOKEN=... python scripts/profile_cards.py <login> <out_dir>
         python scripts/profile_cards.py --demo <out_dir>        (fake data, no network)
 
-Writes <out_dir>/stats.svg, <out_dir>/top-langs.svg and <out_dir>/pin-<repo>.svg.
+Writes <out_dir>/stats.svg, top-langs.svg, recent.svg and pin-<repo>.svg (each with a -light twin).
 Replaces the shared github-readme-stats instance, which rate-limits and serves
 broken images. Only public, non-fork repositories are counted.
 """
@@ -13,6 +13,8 @@ import sys
 import textwrap
 import urllib.request
 from html import escape
+
+from theme import write_themed
 
 PINS = ["Tournament-Tracker", "Tesseract", "Tournament_Tracker_Pro", "HealthSim", "MyFER", "My_Medisage"]
 # Notebook outputs inflate byte counts, so they would swamp the language card.
@@ -44,10 +46,24 @@ QUERY = """query($login: String!) {
 }"""
 
 
-def fetch(login, token):
+RECENT_QUERY = """query($login: String!) {
+  user(login: $login) {
+    repositories(first: 4, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false,
+                 orderBy: {field: PUSHED_AT, direction: DESC}) {
+      nodes {
+        name pushedAt
+        primaryLanguage { name color }
+        defaultBranchRef { target { ... on Commit { messageHeadline } } }
+      }
+    }
+  }
+}"""
+
+
+def fetch(login, token, query=QUERY):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": login}}).encode(),
+        data=json.dumps({"query": query, "variables": {"login": login}}).encode(),
         headers={"Authorization": f"bearer {token}", "Content-Type": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -71,6 +87,45 @@ def demo_data():
             "contributionsCollection": {"totalCommitContributions": 312,
                                         "contributionCalendar": {"totalContributions": 472}},
             "repositories": {"nodes": repos}}
+
+
+def demo_recent():
+    mk = lambda n, d, m: {"name": n, "pushedAt": d, "primaryLanguage": {"name": "TypeScript", "color": "#3178C6"},
+                          "defaultBranchRef": {"target": {"messageHeadline": m}}}
+    return [mk("Tournament-Tracker", "2026-12-02T18:20:00Z", "Add season archive export"),
+            mk("Tesseract", "2026-11-28T09:02:00Z", "Stream partial transcripts over IPC"),
+            mk("Dhrishit04", "2026-11-25T22:41:00Z", "Self-host stats cards"),
+            mk("HealthSim", "2026-11-10T12:00:00Z", "Tune risk thresholds")]
+
+
+def ago(iso, now):
+    from datetime import datetime
+    d = (now - datetime.fromisoformat(iso.replace("Z", "+00:00"))).total_seconds()
+    for unit, sec in (("d", 86400), ("h", 3600), ("m", 60)):
+        if d >= sec:
+            return f"{int(d // sec)}{unit} ago"
+    return "just now"
+
+
+def recent_card(repos, now):
+    w, h = 830, 60 + 34 * len(repos)
+    css = ".live{animation:live 1.4s ease-in-out infinite}@keyframes live{50%{r:9;fill-opacity:.2}}"
+    out = svg_open(w, h, "Recently active public repositories", css)
+    out += ['<text class="t" x="25" y="35">Recently Shipped</text>',
+            f'<circle class="live" cx="190" cy="29" r="5" fill="#7EE787"/><circle cx="190" cy="29" r="4" fill="#7EE787"/>',
+            f'<text x="203" y="34" style="font-size:12px;fill:{MUTED}">auto-refreshed every 12h from public repos</text>']
+    for i, r in enumerate(repos):
+        y = 70 + i * 34
+        lang = r["primaryLanguage"] or {"color": MUTED}
+        msg = ((r.get("defaultBranchRef") or {}).get("target") or {}).get("messageHeadline") or ""
+        msg = msg if len(msg) <= 62 else msg[:61] + "…"
+        out.append(f'<g class="in" style="animation-delay:{.2 + i * .18:.2f}s">'
+                   f'<circle cx="31" cy="{y - 4}" r="5" fill="{lang["color"] or MUTED}"/>'
+                   f'<text x="45" y="{y}" style="font-size:13.5px;font-weight:600;fill:{ACCENT}">{escape(r["name"])}</text>'
+                   f'<text x="235" y="{y}" style="font-size:13px;fill:{TEXT}">{escape(msg)}</text>'
+                   f'<text x="{w - 25}" y="{y}" text-anchor="end" style="font-size:12px;fill:{MUTED}">{ago(r["pushedAt"], now)}</text></g>')
+    out.append("</svg>")
+    return "\n".join(out)
 
 
 def svg_open(w, h, label, extra_css=""):
@@ -190,9 +245,16 @@ def main():
             files[f"pin-{name}.svg"] = pin_card(by_name[name])
         else:
             print(f"skip pin {name}: not a public repository", file=sys.stderr)
+    # Separate query, isolated: if it fails only this card is skipped.
+    from datetime import datetime, timezone
+    try:
+        repos = demo_recent() if sys.argv[1] == "--demo" else \
+            fetch(sys.argv[1], os.environ["GITHUB_TOKEN"], RECENT_QUERY)["repositories"]["nodes"]
+        files["recent.svg"] = recent_card(repos, datetime.now(timezone.utc))
+    except Exception as e:                        # noqa: BLE001
+        print(f"skip recent card: {e}", file=sys.stderr)
     for fn, svg in files.items():
-        with open(os.path.join(out_dir, fn), "w") as f:
-            f.write(svg)
+        write_themed(os.path.join(out_dir, fn), svg)
     print("wrote", ", ".join(files))
 
 
