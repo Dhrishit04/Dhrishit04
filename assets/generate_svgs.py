@@ -1,4 +1,4 @@
-# Generates assets/terminal.svg and assets/divider.svg
+# Generates assets/terminal.svg, assets/divider.svg and assets/modelpassport.svg
 from html import escape
 import os
 OUT = os.path.dirname(os.path.abspath(__file__)) + "/"
@@ -15,12 +15,14 @@ lines = [
   ("ok",     "[2024-10 → 2025-01]  SDE Intern @ Reliance  — DSFA · Hurst exponent · 390K-sample OP/PV logs"),
   ("prompt", "cat research.bib | head -1"),
   ("out",    "IEEE Xplore :: ViT vs CNN for retinal disease detection (CNV, DME, Drusen) on OCT"),
+  ("prompt", "cat achievements.log"),
+  ("ok",     "[2026-11]  ModelPassport :: EXL x UCD Data & AI Hackathon 2026 — Finale"),
   ("prompt", "echo $STATUS"),
   ("hl",     "open_to=[SWE-intern, SDE-intern]  from=2027-05  mode=[remote, on-site:IE/Dublin]  ✔"),
 ]
 W, LH, TOP, LEFT, CW = 860, 24, 64, 24, 8.6
 H = TOP + LH * len(lines) + 14
-CYCLE = 24.0
+CYCLE = 26.0
 colors = {"prompt": "#C9D1D9", "out": "#8B949E", "ok": "#7EE787", "hl": "#00D9FF"}
 
 css, body = [], []
@@ -90,3 +92,60 @@ div = '''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="14" viewBox
 '''
 open(OUT + "divider.svg", "w").write(div)
 print("ok", H, t)
+
+# ---------- ModelPassport pipeline ----------
+# Legacy model -> five evidence stages (each behind a human sign-off gate) -> parity certificate.
+stages = ["Inventory", "Cited docs", "Python rebuild", "Validation", "Monitoring"]
+PW, PH, PCYCLE = 900, 250, 9.0
+NY, NW, NH = 140, 112, 46
+x0, xs = 142, 124                                     # first stage x, spacing between stages
+nodes = [(30, "Legacy model", "SAS · R · Python", "#FF7B72")]
+nodes += [(x0 + i * xs, st, f"stage {i + 1}", "#00D9FF") for i, st in enumerate(stages)]
+cert_x = x0 + len(stages) * xs
+p = []
+for i, (x, name, sub, col) in enumerate(nodes):
+    w = NW if i else 100
+    lit = 0.6 + i * 1.05                              # when the travelling packet reaches this node
+    pct = lit / PCYCLE * 100
+    p.append(f'<g style="animation:n{i} {PCYCLE}s linear infinite">'
+             f'<rect x="{x}" y="{NY - NH / 2}" width="{w}" height="{NH}" rx="9" fill="#161B22" stroke="{col}" stroke-width="1.5"/>'
+             f'<text x="{x + w / 2}" y="{NY - 2}" text-anchor="middle" fill="#C9D1D9" style="font-size:13px;font-weight:600">{name}</text>'
+             f'<text x="{x + w / 2}" y="{NY + 14}" text-anchor="middle" fill="#8B949E" style="font-size:10.5px">{sub}</text></g>')
+    p.append(f"<style>@keyframes n{i}{{0%,{max(pct - .1, 0):.2f}%{{opacity:.35}}{pct:.2f}%,92%{{opacity:1}}100%{{opacity:.35}}}}</style>")
+    if i:                                             # human sign-off gate in front of every stage
+        gx = x - 10
+        p.append(f'<g style="animation:n{i} {PCYCLE}s linear infinite"><circle cx="{gx}" cy="{NY - 36}" r="9" fill="#0D1117" stroke="#7EE787"/>'
+                 f'<text x="{gx}" y="{NY - 32}" text-anchor="middle" fill="#7EE787" style="font-size:11px">✓</text></g>')
+cert_lit = (0.6 + len(nodes) * 1.05) / PCYCLE * 100
+p.append(f'<g style="animation:cert {PCYCLE}s ease-out infinite;transform-origin:{cert_x + 50}px {NY}px">'
+         f'<rect x="{cert_x}" y="{NY - 34}" width="100" height="68" rx="10" fill="#0D2137" stroke="#A371F7" stroke-width="2"/>'
+         f'<text x="{cert_x + 50}" y="{NY - 8}" text-anchor="middle" fill="#D2A8FF" style="font-size:12.5px;font-weight:700">Parity</text>'
+         f'<text x="{cert_x + 50}" y="{NY + 8}" text-anchor="middle" fill="#D2A8FF" style="font-size:12.5px;font-weight:700">certificate</text>'
+         f'<text x="{cert_x + 50}" y="{NY + 25}" text-anchor="middle" fill="#A371F7" style="font-size:12px;letter-spacing:2px">★★★★</text></g>'
+         f"<style>@keyframes cert{{0%,{cert_lit - .1:.2f}%{{opacity:.3;transform:scale(.92)}}{cert_lit + 3:.2f}%{{opacity:1;transform:scale(1.06)}}"
+         f"{cert_lit + 6:.2f}%,92%{{opacity:1;transform:scale(1)}}100%{{opacity:.3;transform:scale(.92)}}}}</style>")
+track_end = cert_x
+travel = (len(nodes) * 1.05) / PCYCLE                 # fraction of the cycle the packet spends moving
+packet = (f'<circle r="6" fill="#00D9FF" cy="{NY}"><animate attributeName="cx" dur="{PCYCLE}s" repeatCount="indefinite" '
+          f'keyTimes="0;{0.6 / PCYCLE:.3f};{0.6 / PCYCLE + travel:.3f};1" values="80;80;{track_end};{track_end}"/>'
+          f'<animate attributeName="opacity" dur="{PCYCLE}s" repeatCount="indefinite" '
+          f'keyTimes="0;{0.6 / PCYCLE:.3f};{0.6 / PCYCLE + travel:.3f};{0.6 / PCYCLE + travel + .01:.3f};1" values="0;1;1;0;0"/></circle>')
+mp = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{PW}" height="{PH}" viewBox="0 0 {PW} {PH}" role="img" aria-label="ModelPassport: legacy model to parity certificate pipeline">
+<title>ModelPassport — EXL x UCD Data and AI Hackathon 2026</title>
+<style>
+text{{font-family:"Segoe UI",Ubuntu,"Helvetica Neue",sans-serif}}
+.flow{{stroke-dasharray:6 8;animation:flow 1s linear infinite}}@keyframes flow{{to{{stroke-dashoffset:-14}}}}
+.sh{{animation:sh 4s ease-in-out infinite}}@keyframes sh{{50%{{stroke-opacity:.3}}}}
+</style>
+<defs><linearGradient id="mb" x1="0" x2="1"><stop offset="0" stop-color="#00D9FF"/><stop offset="1" stop-color="#A371F7"/></linearGradient></defs>
+<rect x="1" y="1" width="{PW - 2}" height="{PH - 2}" rx="12" fill="#0D1117"/>
+<rect class="sh" x="1" y="1" width="{PW - 2}" height="{PH - 2}" rx="12" fill="none" stroke="url(#mb)" stroke-width="2"/>
+<text x="30" y="40" fill="#00D9FF" style="font-size:20px;font-weight:700">🏆 ModelPassport</text>
+<text x="30" y="62" fill="#8B949E" style="font-size:13px">EXL x UCD Data &amp; AI Hackathon 2026 · Finale · agentic model-risk platform, human sign-off at every gate</text>
+<line class="flow" x1="80" y1="{NY}" x2="{track_end}" y2="{NY}" stroke="#30363D" stroke-width="2"/>
+{chr(10).join(p)}
+{packet}
+<text x="30" y="{PH - 22}" fill="#8B949E" style="font-size:12px">Owned the <tspan fill="#7EE787" font-family="monospace">redev_engine</tspan> service, which produces a four-level parity certificate against legacy outputs.</text>
+</svg>
+"""
+open(OUT + "modelpassport.svg", "w").write(mp)

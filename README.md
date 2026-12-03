@@ -4,11 +4,12 @@
 <img width="100%" src="https://capsule-render.vercel.app/api?type=venom&color=0:0D1117,50:0D2137,100:00D9FF&height=220&section=header&text=Dhrishit%20Seal&fontSize=64&fontColor=00D9FF&fontAlignY=38&animation=twinkling&desc=Full%20Stack%20%E2%80%A2%20DevOps%20%E2%80%A2%20Distributed%20Systems&descAlignY=60&descSize=18" />
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=3000&pause=800&color=00D9FF&center=true&vCenter=true&multiline=false&repeat=true&random=false&width=650&lines=Hey+there%2C+I'm+Dhrishit+Seal+%F0%9F%91%8B;MSc+CS+%40+University+College+Dublin+%F0%9F%87%AE%F0%9F%87%AA;Ex-SDE+Intern+%40+Nomura+%7C+Reliance;Backend+%2B+DevOps+%2B+AI+Agents;Spring+Boot+%7C+Microservices+%7C+Rust;SWE+%2F+SDE+Intern+%C2%B7+from+May+2027+%F0%9F%9A%80" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=3000&pause=800&color=00D9FF&center=true&vCenter=true&multiline=false&repeat=true&random=false&width=650&lines=Hey+there%2C+I'm+Dhrishit+Seal+%F0%9F%91%8B;MSc+CS+%40+University+College+Dublin+%F0%9F%87%AE%F0%9F%87%AA;Ex-SDE+Intern+%40+Nomura+%7C+Reliance;ModelPassport+%40+EXL+x+UCD+Hackathon+%F0%9F%8F%86;Backend+%2B+DevOps+%2B+AI+Agents;Spring+Boot+%7C+Microservices+%7C+Rust;SWE+%2F+SDE+Intern+%C2%B7+from+May+2027+%F0%9F%9A%80" alt="Typing SVG" />
 </a>
 
 <p>
   <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FDhrishit04&label=PROFILE%20VIEWS&labelColor=%23555555&countColor=%2300D9FF&style=flat-square&labelStyle=upper" alt="Profile views" />
+  <a href="https://www.builtbydhrishit.online/"><img src="https://img.shields.io/badge/PORTFOLIO-builtbydhrishit.online-00D9FF?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
   <img src="https://img.shields.io/github/followers/Dhrishit04?label=FOLLOWERS&style=flat-square&color=A371F7&logo=github" />
   <img src="https://img.shields.io/badge/OPEN%20TO-SWE%20%2F%20SDE%20INTERNSHIPS%20%C2%B7%20MAY%202027%20%C2%B7%20REMOTE%20%7C%20ON--SITE%20DUBLIN%20%2F%20IRELAND-27C93F?style=flat-square&logo=rocket&logoColor=white" />
 </p>
@@ -20,7 +21,7 @@
 ## 🧑‍💻 About Me
 
 <div align="center">
-  <img src="./assets/terminal.svg" width="100%" alt="Animated terminal: whoami, experience, research, interests" />
+  <img src="./assets/terminal.svg" width="100%" alt="Animated terminal: whoami, education, experience, research, achievements, status" />
 </div>
 
 <details>
@@ -37,6 +38,8 @@ const dhrishit: Developer = {
   interests:  ["Microservices", "Backend Systems", "DevOps", "AI Agents", "ML on Medical Imaging"],
   experience: ["SDE Intern @ Nomura Services India", "SDE Intern @ Reliance Industries"],
   published:  "IEEE Xplore — ViT vs CNN on OCT Scans",
+  hackathons: ["ModelPassport — EXL x UCD Data & AI Hackathon 2026 (Finale)"],
+  portfolio:  "https://www.builtbydhrishit.online",
   openTo:     { roles: ["SWE Intern", "SDE Intern"], from: "May 2027", mode: ["Remote", "On-site (Ireland, ideally Dublin)"] },
 };
 ```
@@ -61,16 +64,29 @@ const dhrishit: Developer = {
 
 <img src="./assets/divider.svg" width="100%" />
 
+## 🏆 Hackathons
+
+<div align="center">
+  <img src="./assets/modelpassport.svg" width="100%" alt="ModelPassport pipeline: legacy model through five signed-off stages to a parity certificate" />
+</div>
+
+**ModelPassport** · *EXL x UCD Data & AI Hackathon 2026 (Finale)* &nbsp;`Nov 2026`
+- Built an **agentic model-risk platform** that turns a legacy SAS / R / Python model into an evidence pack (inventory, cited documentation, Python rebuild, validation, monitoring) with **human sign-off at every gate**
+- Owned the **`redev_engine`** service, which produces a **four-level parity certificate** against the legacy model's outputs
+
+<img src="./assets/divider.svg" width="100%" />
+
 ## 🚀 Featured Projects
 
 <div align="center">
 
-<a href="https://github.com/Dhrishit04/Tournament-Tracker"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Dhrishit04&repo=Tournament-Tracker&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00D9FF&icon_color=00D9FF&text_color=C9D1D9" /></a>
-<a href="https://github.com/Dhrishit04/Tournament_Tracker_Pro"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Dhrishit04&repo=Tournament_Tracker_Pro&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00D9FF&icon_color=00D9FF&text_color=C9D1D9" /></a>
-<a href="https://github.com/Dhrishit04/Tesseract"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Dhrishit04&repo=Tesseract&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00D9FF&icon_color=00D9FF&text_color=C9D1D9" /></a>
-<a href="https://github.com/Dhrishit04/HealthSim"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Dhrishit04&repo=HealthSim&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00D9FF&icon_color=00D9FF&text_color=C9D1D9" /></a>
-<a href="https://github.com/Dhrishit04/MyFER"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Dhrishit04&repo=MyFER&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00D9FF&icon_color=00D9FF&text_color=C9D1D9" /></a>
-<a href="https://github.com/Dhrishit04/My_Medisage"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Dhrishit04&repo=My_Medisage&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00D9FF&icon_color=00D9FF&text_color=C9D1D9" /></a>
+<!-- Repo cards (generated by scripts/profile_cards.py in .github/workflows/snake.yml) -->
+<a href="https://github.com/Dhrishit04/Tournament-Tracker"><img src="https://raw.githubusercontent.com/Dhrishit04/Dhrishit04/output/pin-Tournament-Tracker.svg" alt="Tournament-Tracker" /></a>
+<a href="https://github.com/Dhrishit04/Tesseract"><img src="https://raw.githubusercontent.com/Dhrishit04/Dhrishit04/output/pin-Tesseract.svg" alt="Tesseract" /></a>
+<a href="https://github.com/Dhrishit04/Tournament_Tracker_Pro"><img src="https://raw.githubusercontent.com/Dhrishit04/Dhrishit04/output/pin-Tournament_Tracker_Pro.svg" alt="Tournament_Tracker_Pro" /></a>
+<a href="https://github.com/Dhrishit04/HealthSim"><img src="https://raw.githubusercontent.com/Dhrishit04/Dhrishit04/output/pin-HealthSim.svg" alt="HealthSim" /></a>
+<a href="https://github.com/Dhrishit04/MyFER"><img src="https://raw.githubusercontent.com/Dhrishit04/Dhrishit04/output/pin-MyFER.svg" alt="MyFER" /></a>
+<a href="https://github.com/Dhrishit04/My_Medisage"><img src="https://raw.githubusercontent.com/Dhrishit04/Dhrishit04/output/pin-My_Medisage.svg" alt="My_Medisage" /></a>
 
 </div>
 
@@ -78,6 +94,8 @@ const dhrishit: Developer = {
 <summary><b>🏆 Tournament Tracker / Tournament Tracker Pro</b> — 200+ concurrent users, zero downtime</summary>
 
 <br/>
+
+[![Live site](https://img.shields.io/badge/LIVE-dongrefootballpremierleague.online-27C93F?style=flat-square&logo=vercel&logoColor=white)](https://dongrefootballpremierleague.online/)
 
 > Full-stack tournament management platform deployed live with 200+ concurrent users and zero downtime.
 
@@ -171,6 +189,8 @@ const dhrishit: Developer = {
 <img src="https://skillicons.dev/icons?i=git,gitlab,jenkins,docker,kubernetes,postman&theme=dark" />
 <img src="https://img.shields.io/badge/SonarQube-4E9BCD?style=for-the-badge&logo=sonarqube&logoColor=white" height="48" />
 <img src="https://img.shields.io/badge/Autosys-0B3D91?style=for-the-badge&logo=broadcom&logoColor=white" height="48" />
+<img src="https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white" height="48" />
+<img src="https://img.shields.io/badge/Confluence-172B4D?style=for-the-badge&logo=confluence&logoColor=white" height="48" />
 
 <b>Testing & Practices</b><br/>
 <img src="https://img.shields.io/badge/JUnit5-25A162?style=for-the-badge&logo=junit5&logoColor=white" height="40" />
@@ -197,8 +217,9 @@ const dhrishit: Developer = {
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=Dhrishit04&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true&bg_color=0D1117&title_color=00D9FF&icon_color=00D9FF&text_color=C9D1D9&ring_color=00D9FF" height="180" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Dhrishit04&layout=donut-vertical&langs_count=6&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00D9FF&text_color=C9D1D9" height="180" />
+<!-- Stats and language cards (generated by scripts/profile_cards.py) -->
+<img src="https://raw.githubusercontent.com/Dhrishit04/Dhrishit04/output/stats.svg" height="180" alt="GitHub stats" />
+<img src="https://raw.githubusercontent.com/Dhrishit04/Dhrishit04/output/top-langs.svg" height="180" alt="Most used languages" />
 <img src="https://streak-stats.demolab.com/?user=Dhrishit04&theme=tokyonight&hide_border=true&background=0D1117&stroke=00D9FF&ring=00D9FF&fire=FF6B6B&currStreakLabel=00D9FF" height="180" />
 
 <br/><br/>
@@ -247,6 +268,7 @@ const dhrishit: Developer = {
 <a href="https://www.linkedin.com/in/dhrishit-seal-b5a959251"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 <a href="mailto:sealdhrishit@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 <a href="https://github.com/Dhrishit04"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://www.builtbydhrishit.online/"><img src="https://img.shields.io/badge/Portfolio-00D9FF?style=for-the-badge&logo=googlechrome&logoColor=black" /></a>
 
 <br/><br/>
 
