@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="215" viewBox="0 0 480 215" role="img" aria-label="Dhrishit Seal&#x27;s GitHub stats">
+<style>
+text{font-family:"Segoe UI",Ubuntu,"Helvetica Neue",Sans-Serif;fill:#C9D1D9}
+.t{font-size:18px;font-weight:600;fill:#00D9FF}
+.in{opacity:0;animation:in .6s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.bd{stroke-dasharray:60 1400;animation:sweep 6s linear infinite}
+@keyframes sweep{to{stroke-dashoffset:-1460}}
+.ring{stroke-dasharray:263.9;stroke-dashoffset:263.9;animation:ring 1.8s ease-out .4s forwards,glow 3s ease-in-out 2.2s infinite}@keyframes ring{to{stroke-dashoffset:0}}@keyframes glow{50%{stroke-opacity:.35}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.in,.pt,.ar,.lit{opacity:1!important}.bar{transform:none!important}.ln,.ring{stroke-dashoffset:0!important}}</style>
+<rect x=".5" y=".5" width="479" height="214" rx="10" fill="#0D1117" stroke="#30363D"/>
+<rect class="bd" x=".5" y=".5" width="479" height="214" rx="10" fill="none" stroke="#00D9FF" stroke-width="1.5" pathLength="1460"/>
+<text class="t" x="25" y="35">Dhrishit Seal's GitHub Stats</text>
+<g class="in" style="animation-delay:0.15s"><text x="25" y="68" style="fill:#00D9FF;font-size:14px">★</text><text x="48" y="68" style="font-size:14px;font-weight:600">Total Stars:</text><text x="275" y="68" style="font-size:14px;font-weight:700">0</text></g>
+<g class="in" style="animation-delay:0.30s"><text x="25" y="92" style="fill:#00D9FF;font-size:14px">⎇</text><text x="48" y="92" style="font-size:14px;font-weight:600">Commits (last 12 months):</text><text x="275" y="92" style="font-size:14px;font-weight:700">237</text></g>
+<g class="in" style="animation-delay:0.45s"><text x="25" y="116" style="fill:#00D9FF;font-size:14px">⇄</text><text x="48" y="116" style="font-size:14px;font-weight:600">Pull Requests:</text><text x="275" y="116" style="font-size:14px;font-weight:700">7</text></g>
+<g class="in" style="animation-delay:0.60s"><text x="25" y="140" style="fill:#00D9FF;font-size:14px">!</text><text x="48" y="140" style="font-size:14px;font-weight:600">Issues:</text><text x="275" y="140" style="font-size:14px;font-weight:700">0</text></g>
+<g class="in" style="animation-delay:0.75s"><text x="25" y="164" style="fill:#00D9FF;font-size:14px">⌂</text><text x="48" y="164" style="font-size:14px;font-weight:600">Public Repositories:</text><text x="275" y="164" style="font-size:14px;font-weight:700">10</text></g>
+<g class="in" style="animation-delay:0.90s"><text x="25" y="188" style="fill:#00D9FF;font-size:14px">♟</text><text x="48" y="188" style="font-size:14px;font-weight:600">Contributed to:</text><text x="275" y="188" style="font-size:14px;font-weight:700">2</text></g>
+<circle cx="390" cy="118" r="42" fill="none" stroke="#00D9FF" stroke-opacity=".15" stroke-width="7"/>
+<circle class="ring" cx="390" cy="118" r="42" fill="none" stroke="#00D9FF" stroke-width="7" stroke-linecap="round" transform="rotate(-90 390 118)"/>
+<text class="in" x="390" y="125" text-anchor="middle" style="font-size:22px;font-weight:700;animation-delay:1.2s">307</text>
+<text class="in" x="390" y="182" text-anchor="middle" style="font-size:11px;fill:#8B949E;animation-delay:1.4s">contributions this year</text>
+</svg>

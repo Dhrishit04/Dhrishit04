@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="196" viewBox="0 0 830 196" role="img" aria-label="Recently active public repositories">
+<style>
+text{font-family:"Segoe UI",Ubuntu,"Helvetica Neue",Sans-Serif;fill:#1F2328}
+.t{font-size:18px;font-weight:600;fill:#0A7EA4}
+.in{opacity:0;animation:in .6s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.bd{stroke-dasharray:60 1400;animation:sweep 6s linear infinite}
+@keyframes sweep{to{stroke-dashoffset:-1460}}
+.live{animation:live 1.4s ease-in-out infinite}@keyframes live{50%{r:9;fill-opacity:.2}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.in,.pt,.ar,.lit{opacity:1!important}.bar{transform:none!important}.ln,.ring{stroke-dashoffset:0!important}}</style>
+<rect x=".5" y=".5" width="829" height="195" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
+<rect class="bd" x=".5" y=".5" width="829" height="195" rx="10" fill="none" stroke="#0A7EA4" stroke-width="1.5" pathLength="1460"/>
+<text class="t" x="25" y="35">Recently Shipped</text>
+<circle class="live" cx="190" cy="29" r="5" fill="#1A7F37"/><circle cx="190" cy="29" r="4" fill="#1A7F37"/>
+<text x="203" y="34" style="font-size:12px;fill:#57606A">auto-refreshed every 12h from public repos</text>
+<g class="in" style="animation-delay:0.20s"><circle cx="31" cy="66" r="5" fill="#3572A5"/><text x="45" y="70" style="font-size:13.5px;font-weight:600;fill:#0A7EA4">Dhrishit04</text><text x="235" y="70" style="font-size:13px;fill:#1F2328">Merge pull request #5 from Dhrishit04/claude/affectionate-hyp…</text><text x="805" y="70" text-anchor="end" style="font-size:12px;fill:#57606A">17h ago</text></g>
+<g class="in" style="animation-delay:0.38s"><circle cx="31" cy="100" r="5" fill="#3178c6"/><text x="45" y="104" style="font-size:13.5px;font-weight:600;fill:#0A7EA4">Tournament-Tracker</text><text x="235" y="104" style="font-size:13px;fill:#1F2328">ci: deploy functions and rules on push to main</text><text x="805" y="104" text-anchor="end" style="font-size:12px;fill:#57606A">11d ago</text></g>
+<g class="in" style="animation-delay:0.56s"><circle cx="31" cy="134" r="5" fill="#3572A5"/><text x="45" y="138" style="font-size:13.5px;font-weight:600;fill:#0A7EA4">Tesseract</text><text x="235" y="138" style="font-size:13px;fill:#1F2328">update README</text><text x="805" y="138" text-anchor="end" style="font-size:12px;fill:#57606A">34d ago</text></g>
+<g class="in" style="animation-delay:0.74s"><circle cx="31" cy="168" r="5" fill="#3178c6"/><text x="45" y="172" style="font-size:13.5px;font-weight:600;fill:#0A7EA4">MyTrackify</text><text x="235" y="172" style="font-size:13px;fill:#1F2328">feat(frontend): refine amber theme landing page with new anim…</text><text x="805" y="172" text-anchor="end" style="font-size:12px;fill:#57606A">134d ago</text></g>
+</svg>
