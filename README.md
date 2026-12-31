@@ -100,7 +100,7 @@ const dhrishit: Developer = {
 > Full-stack tournament management platform deployed live with 200+ concurrent users and zero downtime.
 
 - **Real-time sync** via Firestore snapshot listeners for live match updates & global broadcasts
-- **Granular RBAC** with Firebase Auth + Firestore security rules across 3 admin tiers with full audit logging
+- **Granular RBAC** with Firebase Auth + Firestore security rules across 4 admin tiers with full audit logging
 - **Bulk ingestion** via Excel pipeline, season lifecycle management, responsive admin command center
 - **Stack:** `Next.js` `React` `TypeScript` `Firestore` `Firebase Auth` `Tailwind CSS` `Framer Motion`
 
