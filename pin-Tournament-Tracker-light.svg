@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="125" viewBox="0 0 400 125" role="img" aria-label="Tournament-Tracker repository card">
+<style>
+text{font-family:"Segoe UI",Ubuntu,"Helvetica Neue",Sans-Serif;fill:#1F2328}
+.t{font-size:18px;font-weight:600;fill:#0A7EA4}
+.in{opacity:0;animation:in .6s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.bd{stroke-dasharray:60 1400;animation:sweep 6s linear infinite}
+@keyframes sweep{to{stroke-dashoffset:-1460}}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.in,.pt,.ar,.lit{opacity:1!important}.bar{transform:none!important}.ln,.ring{stroke-dashoffset:0!important}}</style>
+<rect x=".5" y=".5" width="399" height="124" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
+<rect class="bd" x=".5" y=".5" width="399" height="124" rx="10" fill="none" stroke="#0A7EA4" stroke-width="1.5" pathLength="1460"/>
+<g class="in"><text x="25" y="35" style="fill:#0A7EA4;font-size:16px;font-weight:600">▣  Tournament-Tracker</text></g>
+<text class="in" x="25" y="60" style="font-size:12.5px;fill:#57606A;animation-delay:0.20s">A high-performance, serverless tournament management</text>
+<text class="in" x="25" y="77" style="font-size:12.5px;fill:#57606A;animation-delay:0.30s">platform built with Next.js 15 and Firebase. It feature…</text>
+<g class="in" style="animation-delay:.45s"><circle cx="31" cy="101" r="6" fill="#3178c6"/><text x="44" y="105" style="font-size:12.5px">TypeScript</text><text x="170" y="105" style="font-size:12.5px">★ 0</text><text x="225" y="105" style="font-size:12.5px">⑂ 0</text></g>
+</svg>
